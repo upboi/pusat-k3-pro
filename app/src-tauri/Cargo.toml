@@ -1,0 +1,33 @@
+[package]
+name = "pusat-app"
+description = "Pusat K3 Pro ayar programı (Tauri)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "pusat-k3"
+path = "src/main.rs"
+
+[features]
+# İsteğe bağlı ek canlı kaynak: `src/ek_kaynak.rs` yazılıp bu özellikle derlenir (dosya depoda yok, .gitignore'da).
+# Dosyanın vermesi gerekenler: `AD`, `AYAR_SATIRI` ve `EkKaynak` (`yeni`, `guncelle`, `kare`); örnek için
+# `src/lol.rs` ya da `src/muzik.rs`.
+ek-kaynak = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+pusat-core = { path = "../../crates/pusat-core" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winreg = "0.56"
+# Kaynaklar: LoL yerel API'si (HTTPS, 127.0.0.1) ve müzik (WASAPI loopback).
+ureq = { version = "2", default-features = false, features = ["native-tls"] }
+native-tls = "0.2"
+cpal = "0.15"
+# Son giriş zamanı (GetLastInputInfo): ışık zaman aşımı ekranla birlikte.
+windows-sys = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_System_SystemInformation"] }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><filter id="isil" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="34"/></filter></defs>
+<rect x="34" y="278" width="956" height="536" rx="104" fill="#A9533A"/>
+<rect x="34" y="244" width="956" height="536" rx="104" fill="#D97757"/>
+<rect x="106" y="316" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="246" y="316" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="386" y="316" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="526" y="316" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="666" y="316" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="106" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="246" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="386" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="526" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="666" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="806" y="456" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="106" y="596" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="246" y="596" width="532" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="806" y="596" width="112" height="112" rx="26" fill="#2A1E1A"/>
+<rect x="792" y="302" width="140" height="140" rx="40" fill="#FBF1E6" opacity="0.85" filter="url(#isil)"/>
+<rect x="806" y="316" width="112" height="112" rx="26" fill="#FBF1E6"/>
+<path d="M862.0,332.0 Q862.0,372.0 902.0,372.0 Q862.0,372.0 862.0,412.0 Q862.0,372.0 822.0,372.0 Q862.0,372.0 862.0,332.0Z" fill="#D97757"/>
+</svg>

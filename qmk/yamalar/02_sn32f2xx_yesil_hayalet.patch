@@ -1,0 +1,53 @@
+Pusat K3 Pro: PWM sütunlarda (COL2ROW), donanım PWM. İki hata, canlı mod LED eşlemesinde görüldü:
+1. Yeşil: satır pini açma kararı current_key_row ile veriliyor, ama G fazında o çoktan bir sonraki satır
+   (değerler bir faz önce yükleniyor). Bir satırın yeşili ancak alt satırda yanan LED varsa yanıyordu:
+   tek tük LED yakınca yeşil yok, klavye tamamen yanınca sorun görünmüyor.
+2. Hayalet: 255 doluluk periyottan (255 tik) uzun, kanal hiç sönmüyor. Kesmede yeni satır pini sayaç
+   sarılmadan açıldığından, önceki fazda tam yanan sütunlar yeni satırda sönük yanıyordu. Doluluk en fazla 253.
+01'den sonra uygulanır (wsl_derle.sh yamaları ad sırasıyla uygular).
+
+diff --git a/drivers/led/sn32f2xx.c b/drivers/led/sn32f2xx.c
+--- a/drivers/led/sn32f2xx.c
++++ b/drivers/led/sn32f2xx.c
+@@ -341,6 +341,13 @@
+ 
+ #if (SN32F2XX_PWM_DIRECTION == COL2ROW)
+ 
++// K3 yaması: 255 doluluk periyottan uzun (255 tik, TC 0..254), eşleşme hiç olmuyor. Çıkış periyot sonunda hâlâ
++// aktif kalıyor ve kesmede sayaç sarılana kadar bir sonraki fazın satırına taşıyor (sönük hayalet ışık).
++// Her çıkış periyot bitmeden sönsün.
++static inline uint32_t k3_doluluk(uint8_t v) {
++    return v < periodticks - 1 ? v : periodticks - 2;
++}
++
+ static void shared_matrix_rgb_disable_output(void) {
+     // Disable PWM outputs on column pins
+     for (uint8_t y = 0; y < SN32F2XX_RGB_MATRIX_COLS; y++) {
+@@ -390,20 +397,21 @@
+         if (led_index >= SN32F2XX_LED_COUNT) continue;
+ #    endif // SN32F2XX_PWM_CONTROL
+         // Check if we need to enable RGB output
+-        if (led_state[led_index].b > 0) enable_pwm_output |= true;
+-        if (led_state[led_index].g > 0) enable_pwm_output |= true;
+-        if (led_state[led_index].r > 0) enable_pwm_output |= true;
++        // K3 yaması: karar, pini sürülen satıra göre. Donanım PWM'inde değerler bir faz önce yüklenir; G fazında
++        // current_key_row çoktan bir sonraki satır. Eskisi bir satırın yeşilini, alt satırda yanan LED varsa açıyordu.
++        uint8_t pin_led = g_led_config.matrix_co[current_row / SN32F2XX_RGB_MATRIX_ROW_CHANNELS][current_key_col];
++        if (pin_led < SN32F2XX_LED_COUNT && (led_state[pin_led].r | led_state[pin_led].g | led_state[pin_led].b)) enable_pwm_output = true;
+         // Update matching RGB channel PWM configuration
+ #    if (SN32F2XX_PWM_CONTROL == HARDWARE_PWM)
+         switch (current_row % SN32F2XX_RGB_MATRIX_ROW_CHANNELS) {
+             case 0:
+-                pwmEnableChannel(pwmp, chan_col_order[current_key_col], led_state[led_index].b);
++                pwmEnableChannel(pwmp, chan_col_order[current_key_col], k3_doluluk(led_state[led_index].b));
+                 break;
+             case 1:
+-                pwmEnableChannel(pwmp, chan_col_order[current_key_col], led_state[led_index].g);
++                pwmEnableChannel(pwmp, chan_col_order[current_key_col], k3_doluluk(led_state[led_index].g));
+                 break;
+             case 2:
+-                pwmEnableChannel(pwmp, chan_col_order[current_key_col], led_state[led_index].r);
++                pwmEnableChannel(pwmp, chan_col_order[current_key_col], k3_doluluk(led_state[led_index].r));
+                 break;
+             default:;
+         }

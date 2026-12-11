@@ -1,0 +1,10 @@
+[package]
+name = "pusat-core"
+description = "Monster Pusat K3 Pro klavyesiyle konuşan çekirdek (protokol + HID)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hidapi.workspace = true
+thiserror.workspace = true

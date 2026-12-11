@@ -1,0 +1,43 @@
+# Kullanıcının USB kayıtları (tuş vuruşları içerir)
+captures/
+*.pcap
+*.pcapng
+# Tersine mühendislik çıktıları, üreticinin firmware imajı, Ghidra projeleri, yedekler, derlenmiş imajlar
+re/
+
+# Üreticinin programı ve sürücü paketi (onların malı, dağıtılmaz)
+PUSAT_K3_Mechanical_Keyboard/
+Pusat_K3_Driver/
+
+# Kişisel: çalışma notları ve ayarlar, kişisel kurulum notları, istek listesi
+CLAUDE.md
+CLAUDE.local.md
+# İsteğe bağlı ek kaynak (`--features ek-kaynak`), her derleyenin kendi dosyası
+app/src-tauri/src/ek_kaynak.rs
+# Geliştirme günlüğünün eski (tarihli) hâlleri
+notlar/
+.claude/
+docs/TERMINAL_KURULUM.md
+docs/WINDOWS_KURULUM.md
+docs/ISTEKLER.md
+# Üreticinin kılavuzu ve telefon fotoğrafları (konum bilgisi taşıyabilir)
+docs/*.pdf
+docs/*.jpg
+docs/*.jpeg
+
+# Firmware analiz araçları (fabrika imajı gerektirir) ve SonixQMK PR'ına özel dosyalar
+tools/fw_analiz/
+tools/yol2/wsl_pr_gonder.sh
+tools/yol2/paylasim_keymap.py
+paylasim/
+
+# Rust / Tauri / Node
+target/
+node_modules/
+dist/
+
+# Windows'a taşınırken anlamsızlaşan WSL artığı
+*Zone.Identifier
+
+# Tauri tarafından üretilen şema dosyaları
+app/src-tauri/gen/

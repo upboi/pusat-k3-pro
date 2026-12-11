@@ -1,0 +1,27 @@
+[package]
+name = "pusat-cli"
+description = "Pusat K3 Pro için komut satırı test aracı"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "pusat_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pusat"
+path = "src/main.rs"
+
+# Çift tıklanan kurulum sihirbazı (yayında ayrı zip).
+[[bin]]
+name = "qmk-kurulum"
+path = "src/bin/qmk_kurulum.rs"
+
+[dependencies]
+pusat-core = { path = "../pusat-core" }
+hidapi.workspace = true
+clap.workspace = true
+sha2 = "0.11"
+# Monster'ın zip'ini ayıklamadan okumak için (deflate).
+miniz_oxide = "0.8"

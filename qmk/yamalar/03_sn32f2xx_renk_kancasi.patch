@@ -1,0 +1,34 @@
+Pusat K3 Pro: renk kancası. G1-G5, Rec, M1-M4, MR ve numpad üstündeki 4 tuşun LED'i tek renkli beyaz ve
+kırmızı kanala bağlı (canlı mod testiyle bulundu; stok firmware de bunları sadece kırmızı tampona yazıyor,
+0x55AA ve 0x5880). Yeşil / mavi kanalları hiçbir şey yakmıyor. Kanca, k3pro.c'nin bu LED'lerde rengin en
+parlak kanalını kırmızıya taşımasını sağlar. 02'den sonra uygulanır.
+
+diff --git a/drivers/led/sn32f2xx.c b/drivers/led/sn32f2xx.c
+--- a/drivers/led/sn32f2xx.c
++++ b/drivers/led/sn32f2xx.c
+@@ -615,7 +615,17 @@
+     }
+ }
+ 
++// K3 yaması: klavye kodu rengi sürücüye girmeden değiştirebilsin. Pusat K3 Pro'da bazı LED'ler tek renkli
++// beyaz ve kırmızı kanalda; parlaklıklarını oraya taşımak için. Varsayılan: dokunma.
++__attribute__((weak)) void sn32f2xx_renk_kb(int index, uint8_t *r, uint8_t *g, uint8_t *b) {
++    (void)index;
++    (void)r;
++    (void)g;
++    (void)b;
++}
++
+ void sn32f2xx_set_color(int index, uint8_t r, uint8_t g, uint8_t b) {
++    sn32f2xx_renk_kb(index, &r, &g, &b);
+     uint8_t color_r = r * SN32F2XX_LED_OUTPUT_LUMINOSITY_R;
+     uint8_t color_g = g * SN32F2XX_LED_OUTPUT_LUMINOSITY_G;
+     uint8_t color_b = b * SN32F2XX_LED_OUTPUT_LUMINOSITY_B;
+diff --git a/drivers/led/sn32f2xx.h b/drivers/led/sn32f2xx.h
+--- a/drivers/led/sn32f2xx.h
++++ b/drivers/led/sn32f2xx.h
+@@ -78,3 +78,4 @@
+ void sn32f2xx_flush(void);
+ void sn32f2xx_set_color(int index, uint8_t r, uint8_t g, uint8_t b);
+ void sn32f2xx_set_color_all(uint8_t r, uint8_t g, uint8_t b);
++void sn32f2xx_renk_kb(int index, uint8_t *r, uint8_t *g, uint8_t *b); // K3 yaması

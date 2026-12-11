@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pusat K3 Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="baslik">
+      <h1>Pusat K3 Pro</h1>
+      <span id="baglanti" class="rozet">bakılıyor…</span>
+      <nav class="gorunum-sekmeleri" aria-label="Bölümler">
+        <button data-gorunum="isik" class="secili">Işık</button>
+        <button data-gorunum="efekt" class="sadece-qmk">Efektler</button>
+        <button data-gorunum="makro">Makrolar</button>
+        <button data-gorunum="ayar">Ayarlar</button>
+      </nav>
+    </div>
+    <div class="ust-dugmeler">
+      <button id="oku" class="sadece-stok">Klavyeden oku</button>
+    </div>
+  </header>
+
+  <main id="gorunum-isik" class="gorunum">
+    <section class="ust-bar">
+      <nav id="sekmeler" class="sekmeler" aria-label="M ışık hafızaları"></nav>
+      <div class="set-dugmeleri">
+        <label class="anahtar sadece-qmk" title="Seçili tasarımı klavyede anında gösterir. Sadece klavyenin RAM'ine yazar, flash'a dokunmaz. Kapatınca ya da program kapanınca klavye kendi efektine döner.">
+          <input id="canli" type="checkbox"><span class="anahtar-iz"></span> Klavyede canlı göster
+        </label>
+        <button id="klavyeye-kaydet" class="birincil sadece-qmk" disabled>Klavyeye kaydet</button>
+        <button id="hepsini-kaydet" class="ikincil sadece-qmk" disabled>Hepsini kaydet</button>
+        <button id="geri-al" class="ikincil sadece-stok" disabled>Değişiklikleri geri al</button>
+        <button id="yaz" class="birincil sadece-stok" disabled>Klavyeye yaz</button>
+      </div>
+    </section>
+    <p id="kaynak-not" class="kaynak-not sadece-qmk"></p>
+
+    <section class="klavye-kutu">
+      <div id="klavye" class="klavye" aria-label="Klavye"></div>
+      <p id="bos-mesaj" class="bos-mesaj">Klavye okunmadı. "Klavyeden oku"ya bas.</p>
+    </section>
+
+    <section class="araclar">
+      <div class="grup">
+        <span class="grup-ad">Araç</span>
+        <div class="arac-dugmeleri" role="radiogroup">
+          <button class="arac secili" data-arac="firca" title="Fırça (B)">Fırça</button>
+          <button class="arac" data-arac="silgi" title="Silgi: tuşu söndürür (E)">Silgi</button>
+          <button class="arac" data-arac="damlalik" title="Damlalık: tuşun rengini alır (I)">Damlalık</button>
+        </div>
+        <button id="geri-adim" class="ikincil" title="Son değişikliği geri al (Ctrl+Z)" disabled>↶ Geri adım</button>
+      </div>
+
+      <div class="grup">
+        <span class="grup-ad">Renk</span>
+        <div class="renk-secim">
+          <input id="renk" type="color" value="#ff0000" title="Renk seç">
+          <input id="renk-hex" type="text" value="ff0000" maxlength="7" spellcheck="false" aria-label="Renk (onaltılık)">
+        </div>
+        <div id="hazir-renkler" class="renk-kutulari"></div>
+        <div id="son-renkler" class="renk-kutulari son"></div>
+      </div>
+
+      <div class="grup">
+        <span class="grup-ad">Bu M'nin tamamı</span>
+        <div class="arac-dugmeleri">
+          <button id="hepsini-boya" class="ikincil">Hepsini bu renge boya</button>
+          <button id="hepsini-sondur" class="ikincil">Hepsini söndür</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="araclar desenler">
+      <div class="grup">
+        <span class="grup-ad">Gradyan</span>
+        <div class="renk-secim">
+          <input id="grad-1" type="color" value="#ff0060" title="Başlangıç rengi">
+          <button id="grad-cevir" class="ikincil kucuk" title="Renkleri yer değiştir">⇄</button>
+          <input id="grad-2" type="color" value="#00e5ff" title="Bitiş rengi">
+          <button id="grad-uygula" class="ikincil">Uygula</button>
+        </div>
+        <div class="renk-secim">
+          <span class="etiket">Gökkuşağı</span>
+          <select id="gok-tur" aria-label="Gökkuşağı tur sayısı">
+            <option value="1">1 tur</option>
+            <option value="2">2 tur</option>
+            <option value="3">3 tur</option>
+          </select>
+          <button id="gok-uygula" class="ikincil">Uygula</button>
+        </div>
+      </div>
+
+      <div class="grup">
+        <span class="grup-ad">Yön ve kapsam</span>
+        <select id="desen-yon" aria-label="Desen yönü"></select>
+        <label class="secenek"><input id="sadece-yanan" type="checkbox"> Sadece yanan tuşlara</label>
+      </div>
+
+      <div class="grup">
+        <span class="grup-ad">Temalar</span>
+        <div id="temalar" class="tema-kutulari"></div>
+      </div>
+
+      <div class="grup">
+        <span class="grup-ad">Grubu fırça rengine boya</span>
+        <div id="gruplar" class="grup-dugmeleri"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="gorunum-efekt" class="gorunum gizli">
+    <section class="araclar efekt-ust">
+      <div class="grup">
+        <span class="grup-ad">Klavyede şu an</span>
+        <p id="efekt-simdi" class="efekt-simdi">…</p>
+        <label class="anahtar"><input id="efekt-isik" type="checkbox"><span class="anahtar-iz"></span> Işık açık</label>
+      </div>
+      <div class="grup kaydiricilar">
+        <label class="kaydirici" title="Efekti, tasarımları ve canlı modu birlikte etkiler (FN + ↑ ↓, tekerlek)">
+          <span>Parlaklık</span><input id="efekt-parlaklik" type="range" min="0" max="255">
+        </label>
+        <label class="kaydirici" title="Animasyon hızı; sabit efektlerde geçişin genişliği (FN + * / -)">
+          <span>Hız</span><input id="efekt-hiz" type="range" min="0" max="255">
+        </label>
+        <label class="kaydirici" title="Efektin rengi (FN + Home / End)">
+          <span>Renk</span><input id="efekt-renk" class="ton" type="range" min="0" max="255">
+        </label>
+        <label class="kaydirici" title="Rengin doygunluğu; en solda beyaz (FN + PgUp / PgDn)">
+          <span>Doygunluk</span><input id="efekt-doygunluk" class="doygunluk" type="range" min="0" max="255">
+        </label>
+      </div>
+      <div class="grup">
+        <span class="grup-ad">Renk</span>
+        <div id="efekt-renk-ornek" class="renk-ornek"></div>
+        <span class="grup-ad">Yan şeritler</span>
+        <select id="efekt-yan" aria-label="Yan şeritler" title="Klavyede FN + Pause"></select>
+        <span class="grup-ad">Işıklar sönsün</span>
+        <select id="efekt-zaman" aria-label="Işık zaman aşımı"
+          title="Bu kadar süre tuşa basılmazsa ışıklar söner, ilk tuşta geri gelir. Windows'ta ekran 30 dakikada kapanıyor."></select>
+      </div>
+    </section>
+    <p id="efekt-not" class="etiket efekt-not"></p>
+    <section id="efekt-listesi" class="efekt-listesi"></section>
+  </main>
+
+  <main id="gorunum-makro" class="gorunum gizli">
+    <div class="makro-duzen">
+      <aside class="makro-yan">
+        <span class="grup-ad">Makrolar</span>
+        <ul id="makro-liste" class="makro-liste"></ul>
+        <div class="arac-dugmeleri">
+          <button id="makro-yeni" class="ikincil">Yeni</button>
+          <button id="makro-kopyala" class="ikincil">Kopyala</button>
+          <button id="makro-sil" class="ikincil">Sil</button>
+        </div>
+      </aside>
+
+      <section class="makro-editor">
+        <div class="makro-satir">
+          <input id="makro-ad" class="metin" type="text" maxlength="40" placeholder="Makro adı" aria-label="Makro adı">
+          <label class="secenek">Tekrar <input id="makro-tekrar" class="sayi" type="number" min="1" max="255" value="1"></label>
+          <span id="makro-ozet" class="etiket"></span>
+        </div>
+
+        <div class="makro-satir">
+          <button id="makro-kayit" class="birincil">● Kaydı başlat</button>
+          <label class="secenek">Bekleme
+            <select id="makro-bekleme-kip">
+              <option value="gercek">Bastığım gibi</option>
+              <option value="sabit">Sabit</option>
+              <option value="yok">Yok</option>
+            </select>
+          </label>
+          <label class="secenek"><input id="makro-sabit-ms" class="sayi" type="number" min="0" max="40000" step="10" value="50"> ms</label>
+          <button id="makro-hepsine-ms" class="ikincil" title="Bütün beklemeleri soldaki ms değeri yap">Hepsine uygula</button>
+          <button id="makro-temizle" class="ikincil">Temizle</button>
+        </div>
+        <p id="makro-kayit-uyari" class="kayit-uyari gizli">
+          Kayıt sürüyor: tuşlara bas, hepsi makroya girer (Win tuşu ve Ctrl+Alt+Del gibi bazılarını Windows yakalar).
+          Durdurmak için "Kaydı durdur"a tıkla. Yeni kayıt listenin sonuna eklenir.
+        </p>
+
+        <ol id="makro-olaylar" class="makro-olaylar"></ol>
+
+        <div class="makro-atama">
+          <div>
+            <span class="grup-ad">Klavyeye</span>
+            <p id="makro-depo" class="etiket"></p>
+            <p class="etiket">
+              G1-G5'e atama ve klavyeye yazma <b>henüz kilitli</b>: makro yazma komutu klavyede hiç denenmedi.
+              İlk denemeyi birlikte, yedek alarak yapacağız. O zamana kadar makrolar bu bilgisayarda saklanır.
+            </p>
+          </div>
+          <div class="arac-dugmeleri">
+            <select disabled aria-label="G tuşu"><option>G1</option><option>G2</option><option>G3</option><option>G4</option><option>G5</option></select>
+            <button class="birincil" disabled>Klavyeye yaz</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="gorunum-ayar" class="gorunum gizli">
+    <section class="araclar ayar-bolum sadece-qmk">
+      <div class="grup">
+        <span class="grup-ad">M tuşlarının canlı kaynakları</span>
+        <div id="ayar-kaynaklar" class="ayar-kaynaklar"></div>
+        <p class="not ayar-not">Klavyede o M seçiliyken çalışır, kayıtlı tasarımın üstüne çizer. Program açık olmalı (tepside de olur).</p>
+      </div>
+      <div class="grup">
+        <span class="grup-ad">LoL</span>
+        <label class="anahtar"><input id="ayar-lol-otomatik" type="checkbox"><span class="anahtar-iz"></span> Maç başlayınca klavye LoL tasarımına geçsin</label>
+        <p class="not ayar-not">Maç bitince önceki seçime döner. LoL'a bağlı M klavyeye kaydedilmiş olmalı.</p>
+        <span class="grup-ad">Müzik</span>
+        <select id="ayar-muzik-stili" aria-label="Müzik stili">
+          <option value="0">Gökkuşağı spektrum (bas solda)</option>
+          <option value="1">Ortadan yayılan (bas ortada, yeşil → kırmızı)</option>
+        </select>
+      </div>
+      <div class="grup">
+        <span class="grup-ad">Işıklar</span>
+        <label class="anahtar"><input id="ayar-pc-aktif" type="checkbox"><span class="anahtar-iz"></span> Fareyle çalışırken de ışıklar açık kalsın</label>
+        <p class="not ayar-not">Işıklar, Efektler'deki süre boyunca bilgisayar hiç kullanılmazsa söner (ekranla birlikte). Kapalıysa sadece klavyeye basılmadığında sayılır.</p>
+      </div>
+    </section>
+    <section class="araclar ayar-bolum">
+      <div class="grup">
+        <span class="grup-ad">Program</span>
+        <label class="anahtar" title="Bilgisayar açılınca program sistem tepsisinde (saatin yanındaki simgeler) başlar.">
+          <input id="acilis" type="checkbox"><span class="anahtar-iz"></span> Windows'la başlat
+        </label>
+        <p class="not ayar-not">Pencereyi kapatınca program tepside kalır; tamamen kapatmak için simgeye sağ tıklayıp Çık.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="mesaj" class="mesaj"></span>
+    <span id="alt-not" class="not">Her yazma klavyenin kalıcı hafızasına gider; sadece değişen tuşlar gönderilir ve önce yedek alınır.</span>
+  </footer>
+
+  <div id="pencere" class="pencere gizli" role="dialog" aria-modal="true">
+    <div class="pencere-ic">
+      <p id="pencere-metin"></p>
+      <div class="pencere-dugmeler">
+        <button id="pencere-hayir" class="ikincil">Vazgeç</button>
+        <button id="pencere-evet" class="birincil">Evet</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="desen.js"></script>
+  <script src="makro.js"></script>
+  <script src="efekt.js"></script>
+  <script src="ayar.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
